@@ -126,6 +126,9 @@ function loadExerciseImages(){
   if(!box) continue;
   const img=new Image();
   img.alt=ex.name;
+  img.style.cursor="pointer";
+  // Chhobi-te tap korle boro kore dekhabe
+  img.onclick=()=>showModal(`<h2>${ex.name}</h2><img src="${img.src}" alt="${ex.name}" style="display:block;width:100%;max-height:60vh;object-fit:contain"><div class="modalfoot"><button class="btn" onclick="closeModal()">Close</button></div>`);
   // Load na hole SVG jemon ache temon-i thakbe
   img.onload=()=>box.replaceChildren(img);
   img.src="./images/"+encodeURIComponent(imageNames[ex.id]||ex.id)+".png";
