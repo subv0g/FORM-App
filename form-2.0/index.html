@@ -119,41 +119,16 @@ function svgArt(kind,label){let shapes={push:'<circle cx="48" cy="19" r="7"/><pa
 // Public users cannot upload, replace, or remove images from inside the app.
 // Shared, read-only exercise images.
 function loadExerciseImages(){
- const imageNames={
-  pushup:"pushup",pike:"pike",closepush:"closepush",scap:"scap",plank:"plank",
-  squat:"squat",lunge:"lunge",bridge:"bridge",calf:"calf",birddog:"birddog",
-  catcow:"catcow",mobility:"greateststretch",walk:"walk",ytw:"ytw",snow:"snow",
-  superman:"oppositelimb",deadbug:"deadbug",sideplank:"sideplank",march:"march",
-  hipcircles:"hipcircles",shouldercircles:"shouldercircles",
-  stretch:"fullstretch",tap:"shouldertap"
- };
-
+ // Baki sob id ar filename eki
+ const imageNames={snow:"snowangel",tap:" tap"};
  for(const ex of catalog){
   const box=document.getElementById("art-"+ex.id);
   if(!box) continue;
-
-  const fallback=box.innerHTML;
-  const base=imageNames[ex.id]||ex.id;
-  const candidates=["jpg","jpeg","png","webp"]
-    .map(ext=>`./images/${base}.${ext}`);
-
   const img=new Image();
   img.alt=ex.name;
-  img.loading="lazy";
-  let index=0;
-
-  img.onerror=()=>{
-   index++;
-   if(index<candidates.length) img.src=candidates[index];
-   else box.innerHTML=fallback;
-  };
-
-  img.onload=()=>{
-   box.innerHTML="";
-   box.appendChild(img);
-  };
-
-  img.src=candidates[index];
+  // Load na hole SVG jemon ache temon-i thakbe
+  img.onload=()=>box.replaceChildren(img);
+  img.src="./images/"+encodeURIComponent(imageNames[ex.id]||ex.id)+".png";
  }
 }
 function resetSet(id,set){let date=currentDateForDay(selectedDay),key=recordKey(date,selectedDay,id,set);data.records=data.records.filter(r=>r.key!==key);save();renderWorkout()}
