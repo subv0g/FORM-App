@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101820">
+<meta name="description" content="A practical no-equipment home strength and fitness tracker.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>FORM — Home Fitness</title>
+<style>
+:root{--bg:#0b1118;--panel:#121d27;--panel2:#182633;--text:#f2f6f8;--muted:#9aaab7;--line:#263746;--accent:#9be15d;--accent2:#c7f38c;--blue:#75c9ff;--danger:#ff8e8e;--radius:19px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:88px}
+button{font:inherit;cursor:pointer} .wrap{max-width:760px;margin:auto;padding:18px 16px 30px}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 0 18px}
+.logo{font-weight:900;letter-spacing:2px;font-size:20px}.logo span{color:var(--accent)}
+.pill{border:1px solid #40505d;border-radius:99px;padding:7px 11px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.5px}
+h1{font-size:30px;line-height:1.1;margin:8px 0 8px;letter-spacing:-1px}h2{font-size:19px;margin:0 0 13px}h3{font-size:15px;margin:0}
+p{color:var(--muted);line-height:1.5;margin:5px 0}.hero{background:linear-gradient(135deg,#203342,#15222c 60%,#263a25);border:1px solid #314652;border-radius:24px;padding:21px;margin-bottom:18px}
+.hero .eyebrow{font-size:11px;letter-spacing:1.6px;color:var(--accent);font-weight:800}.hero p{max-width:440px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:15px;margin-bottom:12px}
+.stat strong{font-size:25px;display:block;margin-top:5px}.stat small,.muted{color:var(--muted);font-size:12px}
+.btn{border:0;border-radius:13px;background:var(--accent);color:#13200c;font-weight:850;padding:12px 15px}
+.btn.secondary{background:#263746;color:var(--text);border:1px solid #3b5060}.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.daystrip{display:flex;gap:7px;overflow:auto;padding:3px 0 12px;scrollbar-width:none}.day{min-width:53px;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:14px;padding:9px 7px;text-align:center}.day b{display:block;font-size:13px;color:inherit}.day small{font-size:10px}.day.active{background:var(--accent);border-color:var(--accent);color:#13200c}
+.exercise{display:grid;grid-template-columns:100px 1fr;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border:0}
+.art{background:#20313c;border-radius:14px;height:92px;display:grid;place-items:center;overflow:hidden}.art svg{width:100%;height:100%}
+.meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:6px}.tag{font-size:10px;color:#c4d3dc;background:#243440;border-radius:7px;padding:4px 7px}
+.sets{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}.set{border:1px solid #40515d;background:#1a2934;color:var(--muted);border-radius:9px;padding:7px 9px;font-size:11px}.set.done{background:#284323;color:#d5ffb4;border-color:#5d8d43}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#101820f2;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding:8px 8px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(14px)}.navinner{display:flex;max-width:760px;width:100%;justify-content:space-around}.nav button{background:none;border:0;color:var(--muted);font-size:11px;padding:5px 13px}.nav button span{display:block;font-size:19px;margin-bottom:2px}.nav button.active{color:var(--accent)}
+.section{display:none}.section.active{display:block}
+.progressbar{height:8px;background:#273743;border-radius:20px;overflow:hidden}.progressbar i{display:block;height:100%;background:var(--accent);width:0}
+.chart{width:100%;height:180px;display:block}.legend{display:flex;gap:14px;color:var(--muted);font-size:11px}
+input,select{background:#1a2934;color:var(--text);border:1px solid #40515d;border-radius:10px;padding:10px;font:inherit}
+.timer{font-size:38px;font-weight:900;letter-spacing:1px;text-align:center;margin:8px}
+.notice{border-left:3px solid var(--blue);padding:9px 12px;background:#152633;border-radius:0 10px 10px 0;color:#c5d5df;font-size:12px;line-height:1.45}
+.empty{text-align:center;padding:28px 12px;color:var(--muted)}
+footer{color:#71818c;font-size:10px;line-height:1.5;text-align:center;margin-top:22px}
+@media(min-width:600px){.exercise{grid-template-columns:120px 1fr}.art{height:104px}.wrap{padding-top:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo">F<span>O</span>RM</div><div class="pill">HOME • NO EQUIPMENT</div></header>
+
+<section id="home" class="section active">
+ <div class="hero"><div class="eyebrow">YOUR TRAINING SPACE</div><h1>Build strength.<br>Move better.</h1><p>A balanced bodyweight plan with clear sets, reps and steady progress — no equipment required.</p><div style="margin-top:17px"><button class="btn" onclick="showTab('workout')">Open today's workout →</button></div></div>
+ <div class="grid">
+  <div class="card stat"><small>THIS WEEK</small><strong id="weekCount">0</strong><small>workouts completed</small></div>
+  <div class="card stat"><small>THIS MONTH</small><strong id="monthCount">0</strong><small>workouts completed</small></div>
+ </div>
+ <div class="card"><div class="row"><h2>Today</h2><span class="pill" id="todayLabel"></span></div><h3 id="todayWorkout">Loading…</h3><p id="todayDesc"></p><div class="progressbar" style="margin:13px 0 8px"><i id="todayProgress"></i></div><div class="row"><small class="muted" id="todayProgressText">0% complete</small><button class="btn secondary" onclick="showTab('workout')">View plan</button></div></div>
+ <div class="card"><h2>Weekly rhythm</h2><div id="weekRhythm" class="daystrip"></div><p class="muted">Recovery days are part of the programme. Use them for gentle mobility or a relaxed walk.</p></div>
+ <div class="notice">Train with controlled form. Stop if you feel pain, dizziness or unusual discomfort. Rest, food and sleep all support progress.</div>
+</section>
+
+<section id="workout" class="section">
+ <div class="row"><div><div class="eyebrow">TRAINING PLAN</div><h1 style="font-size:27px">Your workouts</h1></div><span class="pill">30–45 MIN</span></div>
+ <div id="dayStrip" class="daystrip"></div>
+ <div class="card"><div class="row"><div><h2 id="workTitle">Workout</h2><p id="workFocus"></p></div><span class="pill" id="workTime"></span></div><div class="progressbar" style="margin:12px 0 5px"><i id="workBar"></i></div><small class="muted" id="workStatus">0 sets completed</small></div>
+ <div id="exerciseList" class="card"></div>
+ <div class="card"><div class="row"><div><h3>Rest timer</h3><p class="muted">Take the planned rest between sets.</p></div><span class="pill">RECOVERY</span></div><div class="timer" id="timer">01:00</div><div class="row" style="justify-content:center"><button class="btn secondary" onclick="setTimer(30)">30 sec</button><button class="btn secondary" onclick="setTimer(60)">60 sec</button><button class="btn secondary" onclick="setTimer(90)">90 sec</button></div><div class="row" style="justify-content:center;margin-top:9px"><button class="btn" id="timerToggle" onclick="toggleTimer()">Start</button><button class="btn ghost" onclick="resetTimer()">Reset</button></div></div>
+ <button class="btn" style="width:100%" onclick="finishWorkout()">Finish today's workout</button>
+ <p class="muted" style="font-size:11px;margin-top:9px">Mark each set after completing it. You can finish a session with some sets left; consistency matters more than perfection.</p>
+</section>
+
+<section id="progress" class="section">
+ <div class="eyebrow">YOUR ACTIVITY</div><h1 style="font-size:27px">Progress</h1>
+ <div class="grid"><div class="card stat"><small>ALL-TIME</small><strong id="allCount">0</strong><small>sessions saved</small></div><div class="card stat"><small>SET CHECKS</small><strong id="setCount">0</strong><small>sets completed</small></div></div>
+ <div class="card"><div class="row"><h2>Weekly activity</h2><span class="pill">LAST 7 DAYS</span></div><canvas id="weekChart" class="chart" width="650" height="210"></canvas><div class="legend">■ Completed workouts</div></div>
+ <div class="card"><div class="row"><h2>Monthly activity</h2><span class="pill">LAST 6 MONTHS</span></div><canvas id="monthChart" class="chart" width="650" height="210"></canvas><div class="legend">■ Completed workouts</div></div>
+ <div class="card"><h2>Recent sessions</h2><div id="history"></div></div>
+ <button class="btn ghost" style="width:100%" onclick="exportData()">Export my progress (JSON)</button>
+</section>
+
+<section id="guide" class="section">
+ <div class="eyebrow">TRAIN SMART</div><h1 style="font-size:27px">Form & guidance</h1>
+ <div class="card"><h2>How to use your plan</h2><p>1. Start with 4–6 minutes of easy warm-up: marching, arm circles and gentle squats.</p><p>2. Follow the exercise order and use the listed reps for each set.</p><p>3. Rest 60–90 seconds when needed. Move slowly enough to keep good form.</p><p>4. Finish with easy breathing and comfortable stretches.</p></div>
+ <div class="card"><h2>Progress safely</h2><p>When all sets feel controlled for two sessions, you can add 1–2 reps within the listed range, or choose a slightly harder variation. Change one thing at a time.</p><p>Do not rush progress or train through pain. Leave a little energy in reserve rather than forcing every set to failure.</p></div>
+ <div class="card"><h2>Recovery basics</h2><p>Eat regular balanced meals, drink water through the day, and aim for consistent, sufficient sleep. Rest days help your body adapt.</p></div>
+ <div class="card"><h2>Programme structure</h2><p>Monday: Upper body push · Tuesday: Lower body · Wednesday: Recovery · Thursday: Upper body & core · Friday: Recovery · Saturday: Full body · Sunday: Rest.</p></div>
+ <div class="notice">This is general fitness guidance, not medical advice. If you have an injury, health concern or exercise restriction, ask a qualified professional before training.</div>
+</section>
+<footer>FORM • Your activity is stored on this device. Export a backup before clearing browser data.</footer>
+</div>
+<nav class="nav"><div class="navinner"><button class="active" data-tab="home" onclick="showTab('home')"><span>⌂</span>Home</button><button data-tab="workout" onclick="showTab('workout')"><span>◉</span>Workout</button><button data-tab="progress" onclick="showTab('progress')"><span>▥</span>Progress</button><button data-tab="guide" onclick="showTab('guide')"><span>✦</span>Guide</button></div></nav>
+
+<script>
+const plan=[
+ {day:"Mon",name:"Upper body push",focus:"Chest · shoulders · triceps",time:"35–40 min",items:[
+  ["Push-up","3 × 8–12","60–90 sec","Chest, shoulders and triceps","Keep a straight line from head to heels; lower with control."],
+  ["Pike push-up","3 × 6–10","90 sec","Shoulders and triceps","Hips high; bend elbows and lower head between hands."],
+  ["Close-grip push-up","2 × 6–10","60 sec","Triceps and chest","Keep elbows comfortably closer to your sides."],
+  ["Scapular push-up","2 × 10–12","45 sec","Shoulder control","Keep elbows straight; let shoulder blades move together and apart."],
+  ["Forearm plank","2 × 20–40 sec","45 sec","Core stability","Brace gently and keep hips level; breathe normally."]
+ ]},
+ {day:"Tue",name:"Lower body",focus:"Legs · glutes · balance",time:"35–40 min",items:[
+  ["Bodyweight squat","3 × 12–15","60 sec","Quads and glutes","Sit hips back and down; keep knees tracking with toes."],
+  ["Reverse lunge","3 × 8 each side","60–90 sec","Legs and glutes","Step back softly and lower only as far as comfortable."],
+  ["Glute bridge","3 × 12–15","60 sec","Glutes and hamstrings","Lift hips by squeezing glutes; avoid arching your lower back."],
+  ["Calf raise","3 × 15–20","45 sec","Calves","Rise smoothly, pause, then lower under control."],
+  ["Bird dog","2 × 8 each side","45 sec","Core and back control","Reach opposite arm and leg without rotating your hips."]
+ ]},
+ {day:"Wed",name:"Recovery & mobility",focus:"Gentle movement · flexibility",time:"15–25 min",items:[
+  ["Cat-cow","2 × 8 slow reps","30 sec","Spinal mobility","Move gently with your breathing; do not force the range."],
+  ["World's greatest stretch","2 × 4 each side","30 sec","Hips and upper back","Move slowly and stay within a comfortable stretch."],
+  ["Dead bug","2 × 8 each side","45 sec","Core control","Keep lower back comfortably steady as limbs move."],
+  ["Easy walk or march","8–12 min","—","Light activity","Keep the pace easy enough to talk comfortably."]
+ ]},
+ {day:"Thu",name:"Upper body & core",focus:"Back support · shoulders · core",time:"35–40 min",items:[
+  ["Prone Y-T-W raise","2 × 6 each shape","60 sec","Upper back and shoulders","Lie face down; lift arms into Y, T and W shapes without shrugging."],
+  ["Reverse snow angel","3 × 8–12","60 sec","Upper back and shoulder control","Lie face down and sweep arms slowly; keep neck relaxed."],
+  ["Superman hold","2 × 15–25 sec","45 sec","Back and glutes","Lift arms and legs slightly; stop if your lower back feels strained."],
+  ["Dead bug","3 × 8 each side","45 sec","Deep core","Move opposite arm and leg slowly while keeping your trunk steady."],
+  ["Side plank","2 × 15–30 sec each side","45 sec","Side core","Keep shoulder stacked over elbow; use bent knees if needed."]
+ ]},
+ {day:"Fri",name:"Recovery day",focus:"Rest · light mobility",time:"10–20 min",items:[
+  ["Easy march","5 min","—","Gentle warm-up","Move at an easy, conversational pace."],
+  ["Standing hip circles","2 × 8 each way","30 sec","Hip mobility","Use small, comfortable circles."],
+  ["Shoulder circles","2 × 10","30 sec","Shoulder mobility","Keep the movement smooth and relaxed."],
+  ["Gentle full-body stretch","5 min","—","Relaxation","No bouncing; stop before discomfort."]
+ ]},
+ {day:"Sat",name:"Full body",focus:"Whole-body strength & control",time:"35–45 min",items:[
+  ["Push-up","3 × 8–12","60–90 sec","Chest and arms","Choose an incline or knee variation if form breaks."],
+  ["Squat","3 × 12–15","60 sec","Legs and glutes","Use a steady tempo and comfortable depth."],
+  ["Reverse lunge","2 × 8 each side","60 sec","Legs and balance","Keep front foot planted and torso steady."],
+  ["Pike push-up","2 × 6–10","90 sec","Shoulders","Use a smaller range if needed to maintain control."],
+  ["Plank shoulder tap","2 × 8 each side","45 sec","Core and shoulder stability","Widen feet and limit hip rotation."]
+ ]},
+ {day:"Sun",name:"Rest day",focus:"Recovery",time:"Rest",items:[
+  ["Rest","1 easy day","—","Recovery","Take a full rest day. Optional gentle walking is fine if it feels good."]
+ ]}
+];
+const days=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const todayIndex=(new Date().getDay()+6)%7; // Monday-first plan index
+let selected=todayIndex, timerLeft=60, timerId=null;
+let store=JSON.parse(localStorage.getItem("formfit-data")||'{"checks":{},"sessions":[]}');
+function keyDate(d=new Date()){return d.toISOString().slice(0,10)}
+function save(){localStorage.setItem("formfit-data",JSON.stringify(store));}
+function showTab(id){document.querySelectorAll(".section").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.tab===id));if(id==="progress")renderProgress();if(id==="home")renderHome();window.scrollTo({top:0,behavior:"smooth"});}
+function dateForDay(i){let d=new Date();let monday=(d.getDay()+6)%7;d.setDate(d.getDate()-monday+i);return keyDate(d)}
+function checkKey(i,j,s){return dateForDay(i)+"_"+i+"_"+j+"_"+s}
+function setCountFor(item){return item[1].includes("×")?(parseInt(item[1])||1):1}
+function makeArt(name,idx){
+ const poses=[
+  `<circle cx="48" cy="19" r="7"/><path d="M48 27 L48 51 M48 33 L25 43 M48 33 L70 43 M48 51 L34 76 M48 51 L62 76"/>`,
+  `<circle cx="48" cy="17" r="7"/><path d="M48 25 L48 51 M48 32 L28 44 M48 32 L68 44 M48 51 L34 76 M48 51 L62 76"/>`,
+  `<circle cx="48" cy="18" r="7"/><path d="M48 26 L48 51 M48 33 L24 38 M48 33 L72 38 M48 51 L31 75 M48 51 L65 75"/>`,
+  `<circle cx="48" cy="18" r="7"/><path d="M48 26 L48 53 M48 33 L28 54 M48 33 L68 54 M48 53 L31 76 M48 53 L65 76"/>`
+ ];
+ let pose=poses[idx%4];
+ return `<svg viewBox="0 0 96 92" role="img" aria-label="${name} exercise illustration"><g fill="none" stroke="#b7e879" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${pose}</g><path d="M8 82 H88" stroke="#557080" stroke-width="2" stroke-linecap="round"/><path d="M77 12 l8 0 -4 7" stroke="#75c9ff" stroke-width="2" fill="none"/></svg>`;
+}
+function renderWorkout(){
+ const d=plan[selected], list=document.getElementById("exerciseList");document.getElementById("workTitle").textContent=d.name;document.getElementById("workFocus").textContent=d.focus;document.getElementById("workTime").textContent=d.time;
+ document.getElementById("dayStrip").innerHTML=plan.map((p,i)=>`<button class="day ${i===selected?'active':''}" onclick="selected=${i};renderWorkout()"><b>${p.day}</b><small>${i===todayIndex?'Today':i===6?'Rest':'Plan'}</small></button>`).join("");
+ let total=0,done=0;
+ list.innerHTML=d.items.map((it,j)=>{let sets=setCountFor(it); total+=sets;let buttons=Array.from({length:sets},(_,s)=>{let k=checkKey(selected,j,s),v=!!store.checks[k];if(v)done++;return `<button class="set ${v?'done':''}" onclick="toggleSet(${selected},${j},${s})">${v?'✓ ':''}Set ${s+1}</button>`}).join("");return `<div class="exercise"><div class="art">${makeArt(it[0],j+selected)}</div><div><h3>${it[0]}</h3><div class="meta"><span class="tag">${it[1]}</span><span class="tag">Rest ${it[2]}</span></div><p style="font-size:11px;margin-top:7px">${it[3]}. ${it[4]}</p><div class="sets">${buttons}</div></div></div>`}).join("");
+ document.getElementById("workBar").style.width=(total?done/total*100:0)+"%";document.getElementById("workStatus").textContent=`${done} of ${total} sets completed`;
+}
+function toggleSet(i,j,s){let k=checkKey(i,j,s);store.checks[k]=!store.checks[k];save();renderWorkout();renderHome();}
+function finishWorkout(){let date=keyDate();let entry=store.sessions.find(x=>x.date===date&&x.day===selected);let completed=plan[selected].items.reduce((n,it,j)=>n+Array.from({length:setCountFor(it)},(_,s)=>store.checks[checkKey(selected,j,s)]?1:0).reduce((a,b)=>a+b,0),0);if(!entry)store.sessions.push({date,day:selected,completed,workout:plan[selected].name});else entry.completed=completed;save();renderHome();renderProgress();alert(`Session saved: ${completed} sets checked. Nice work!`);}
+function renderHome(){
+ let now=new Date(),date=keyDate(),weekStart=new Date(now);weekStart.setDate(now.getDate()-((now.getDay()+6)%7));let month=now.toISOString().slice(0,7);
+ let week=store.sessions.filter(x=>x.date>=keyDate(weekStart)).length,mo=store.sessions.filter(x=>x.date.startsWith(month)).length;
+ document.getElementById("weekCount").textContent=week;document.getElementById("monthCount").textContent=mo;document.getElementById("todayLabel").textContent=now.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"});
+ let p=plan[todayIndex];document.getElementById("todayWorkout").textContent=p.name;document.getElementById("todayDesc").textContent=p.focus+" · "+p.time;
+ let total=p.items.reduce((n,it)=>n+(parseInt(it[1])||1),0),done=0;p.items.forEach((it,j)=>{for(let s=0;s<setCountFor(it);s++)if(store.checks[checkKey(todayIndex,j,s)])done++});
+ document.getElementById("todayProgress").style.width=(done/total*100)+"%";document.getElementById("todayProgressText").textContent=`${Math.round(done/total*100)}% of sets checked`;
+ document.getElementById("weekRhythm").innerHTML=plan.map((x,i)=>`<div class="day ${i===todayIndex?'active':''}"><b>${x.day}</b><small>${i===2||i===4?'Easy':i===6?'Rest':'Train'}</small></div>`).join("");
+}
+function renderProgress(){
+ document.getElementById("allCount").textContent=store.sessions.length;document.getElementById("setCount").textContent=Object.values(store.checks).filter(Boolean).length;
+ const hist=document.getElementById("history");hist.innerHTML=store.sessions.length?store.sessions.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,12).map(x=>`<div class="row" style="padding:9px 0;border-bottom:1px solid var(--line)"><div><b style="font-size:13px">${x.workout}</b><div class="muted">${x.date}</div></div><span class="tag">${x.completed} sets</span></div>`).join(""):'<div class="empty">No saved sessions yet. Finish a workout to start your history.</div>';
+ drawChart("weekChart",Array.from({length:7},(_,i)=>{let d=new Date();d.setDate(d.getDate()-6+i);let k=keyDate(d);return {label:d.toLocaleDateString(undefined,{weekday:"short"}),v:store.sessions.filter(x=>x.date===k).length}}));
+ drawChart("monthChart",Array.from({length:6},(_,i)=>{let d=new Date();d.setDate(1);d.setMonth(d.getMonth()-(5-i));let k=d.toISOString().slice(0,7);return {label:d.toLocaleDateString(undefined,{month:"short"}),v:store.sessions.filter(x=>x.date.startsWith(k)).length}}));
+}
+function drawChart(id,data){let c=document.getElementById(id),ctx=c.getContext("2d"),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);let max=Math.max(3,...data.map(x=>x.v)),pad=32,base=h-35,slot=(w-pad*2)/data.length;ctx.font="13px system-ui";data.forEach((x,i)=>{let bh=(x.v/max)*(h-75),xx=pad+i*slot+slot*.2,ww=slot*.6;ctx.fillStyle="#2b3b47";ctx.fillRect(xx,base-(h-75),ww,h-75);ctx.fillStyle="#9be15d";ctx.fillRect(xx,base-bh,ww,bh);ctx.fillStyle="#aab9c3";ctx.textAlign="center";ctx.fillText(x.label,xx+ww/2,h-12);ctx.fillStyle="#f2f6f8";ctx.fillText(String(x.v),xx+ww/2,base-bh-8)});}
+function setTimer(n){timerLeft=n;updateTimer();if(timerId){clearInterval(timerId);timerId=null;document.getElementById("timerToggle").textContent="Start"}}
+function updateTimer(){document.getElementById("timer").textContent=String(Math.floor(timerLeft/60)).padStart(2,"0")+":"+String(timerLeft%60).padStart(2,"0")}
+function toggleTimer(){let b=document.getElementById("timerToggle");if(timerId){clearInterval(timerId);timerId=null;b.textContent="Resume";return}b.textContent="Pause";timerId=setInterval(()=>{timerLeft--;updateTimer();if(timerLeft<=0){clearInterval(timerId);timerId=null;b.textContent="Start";if(navigator.vibrate)navigator.vibrate([150,80,150]);}},1000)}
+function resetTimer(){if(timerId)clearInterval(timerId);timerId=null;timerLeft=60;updateTimer();document.getElementById("timerToggle").textContent="Start"}
+function exportData(){let blob=new Blob([JSON.stringify(store,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="form-fitness-progress.json";a.click();URL.revokeObjectURL(a.href)}
+renderWorkout();renderHome();updateTimer();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>

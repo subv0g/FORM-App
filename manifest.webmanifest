@@ -1,0 +1,17 @@
+{
+  "name": "FORM \u2014 Home Fitness",
+  "short_name": "FORM Fitness",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1118",
+  "theme_color": "#101820",
+  "description": "No-equipment home strength and fitness tracker.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
