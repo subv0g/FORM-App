@@ -117,15 +117,42 @@ function tab(id){document.querySelectorAll(".section").forEach(x=>x.classList.to
 function svgArt(kind,label){let shapes={push:'<circle cx="48" cy="19" r="7"/><path d="M25 49 L69 49 M30 49 L20 72 M64 49 L75 72 M32 42 L20 49 M62 42 L76 49"/>',pike:'<circle cx="30" cy="32" r="6"/><path d="M36 36 L60 20 L78 50 M42 32 L26 50 M60 20 L70 12"/>',squat:'<circle cx="48" cy="16" r="6"/><path d="M48 23 L48 48 L30 58 L25 76 M48 48 L65 58 L72 76 M48 30 L28 40 M48 30 L68 40"/>',lunge:'<circle cx="46" cy="15" r="6"/><path d="M46 22 L48 48 L30 62 L20 76 M48 48 L68 55 L78 72 M48 30 L28 39 M48 30 L67 40"/>',bridge:'<circle cx="25" cy="56" r="6"/><path d="M31 55 L52 35 L70 43 L82 72 M52 35 L46 72 M70 43 L66 72"/>',plank:'<circle cx="22" cy="42" r="6"/><path d="M29 45 L70 50 L82 72 M42 47 L34 72 M70 50 L60 72"/>',floor:'<circle cx="28" cy="46" r="6"/><path d="M35 48 L62 48 L78 65 M48 48 L34 70 M62 48 L70 30 M62 48 L80 40"/>',calf:'<circle cx="48" cy="15" r="6"/><path d="M48 22 L48 50 L40 76 M48 50 L58 76 M48 30 L30 42 M48 30 L66 42"/>',walk:'<circle cx="48" cy="15" r="6"/><path d="M48 22 L48 49 L30 67 L24 78 M48 49 L66 64 L75 78 M48 30 L28 42 M48 30 L68 38"/>'};return `<svg viewBox="0 0 96 92" role="img" aria-label="${label} simplified illustration"><g fill="none" stroke="#b8e981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${shapes[kind]||shapes.floor}</g><path d="M8 82H88" stroke="#557080" stroke-width="2"/></svg>`}
 // Shared, read-only exercise images. The repository owner manages files in /images.
 // Public users cannot upload, replace, or remove images from inside the app.
+// Shared, read-only exercise images.
 function loadExerciseImages(){
+ const imageNames={
+  pushup:"pushup",pike:"pike",closepush:"closepush",scap:"scap",plank:"plank",
+  squat:"squat",lunge:"lunge",bridge:"bridge",calf:"calf",birddog:"birddog",
+  catcow:"catcow",mobility:"greateststretch",walk:"walk",ytw:"ytw",snow:"snow",
+  superman:"oppositelimb",deadbug:"deadbug",sideplank:"sideplank",march:"march",
+  hipcircles:"hipcircles",shouldercircles:"shouldercircles",
+  stretch:"fullstretch",tap:"shouldertap"
+ };
+
  for(const ex of catalog){
-  const box=document.getElementById("art-"+ex.id); if(!box) continue;
+  const box=document.getElementById("art-"+ex.id);
+  if(!box) continue;
+
   const fallback=box.innerHTML;
-  const candidates=[`./images/${ex.id}.jpg`,`./images/${ex.id}.jpeg`,`./images/${ex.id}.png`,`./images/${ex.id}.webp`];
-  if(ex.id==="pushup") candidates.push("./images/1798106132681.png");
-  const img=new Image(); img.alt=ex.name; let index=0;
-  img.onerror=()=>{index++; if(index<candidates.length) img.src=candidates[index]; else box.innerHTML=fallback;};
-  img.onload=()=>{box.innerHTML=""; box.appendChild(img);};
+  const base=imageNames[ex.id]||ex.id;
+  const candidates=["jpg","jpeg","png","webp"]
+    .map(ext=>`./images/${base}.${ext}`);
+
+  const img=new Image();
+  img.alt=ex.name;
+  img.loading="lazy";
+  let index=0;
+
+  img.onerror=()=>{
+   index++;
+   if(index<candidates.length) img.src=candidates[index];
+   else box.innerHTML=fallback;
+  };
+
+  img.onload=()=>{
+   box.innerHTML="";
+   box.appendChild(img);
+  };
+
   img.src=candidates[index];
  }
 }
