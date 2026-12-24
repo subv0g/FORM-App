@@ -1,0 +1,13 @@
+{
+  "name": "FORM — Home Training",
+  "short_name": "FORM",
+  "description": "A flexible home workout tracker.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1118",
+  "theme_color": "#101820",
+  "icons": [
+    {"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
